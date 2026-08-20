@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>TTRPG Handout Maker</title>
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="controls-panel" aria-label="Handout controls">
+      <div class="brand-block">
+        <p class="eyebrow">Printable player props</p>
+        <h1>TTRPG Handout Maker</h1>
+        <p class="intro">Turn in-game notes, letters, clues, and messages into themed printable handouts.</p>
+      </div>
+
+      <div class="control-group">
+        <label for="themeSelect">Background / Theme</label>
+        <select id="themeSelect"></select>
+      </div>
+
+      <div class="control-group">
+        <label for="noteText">Handout Text</label>
+        <textarea id="noteText" rows="13" maxlength="5000">To whoever finds this—
+
+The old lighthouse is not abandoned. I saw a light in the tower three nights running, though the lantern has been broken for years.
+
+Do not go there after dark.</textarea>
+      </div>
+
+      <div class="control-group">
+        <label for="fontSize">Font Size <output id="fontSizeValue">40</output> px</label>
+        <input id="fontSize" type="range" min="18" max="64" value="40" step="1" />
+        <p class="hint">Reduce the font size to fit longer notes.</p>
+      </div>
+
+      <div class="control-group">
+        <label for="textYOffset">Vertical Text Position <output id="textYOffsetValue">0</output> px</label>
+        <input id="textYOffset" type="range" min="-250" max="300" value="0" step="5" />
+        <p class="hint">Positive values move the note down; negative values move it up.</p>
+      </div>
+
+      <button id="resetPosition" class="secondary-action" type="button">Reset Text Position</button>
+      <button id="downloadButton" class="primary-action" type="button">Download Handout</button>
+      <p id="statusMessage" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="preview-panel" aria-label="Handout preview">
+      <div class="preview-heading">
+        <div>
+          <p class="eyebrow">Live preview</p>
+          <h2>Player Handout</h2>
+        </div>
+        <span id="themeChip" class="theme-chip"></span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="handoutCanvas" width="1200" height="1600" aria-label="Generated handout preview"></canvas>
+      </div>
+      <p id="fitMessage" class="fit-message">Text fits within the theme’s printable area.</p>
+      <p class="preview-note">The preview updates automatically as you type or adjust the controls. Downloads are exported as 1200 × 1600 PNG files.</p>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
